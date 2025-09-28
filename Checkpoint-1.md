@@ -2,7 +2,7 @@
 
 **ช่วงเวลาดำเนินการ:** 5 กันยายน 2568 - 28 กันยายน 2568  
 
-![issues 1](images/Issues 1.jpg)
+![Issues 1](images/Issues 1.jpg)
 
 ---
 
