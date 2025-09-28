@@ -1,4 +1,4 @@
-Welcome to the CS361-KinKornNao wiki!
+# Welcome to the CS361-KinKornNao wiki!
 # Project Proposal: CS361 KinKornNao
 
 ## ข้อมูลทีม
@@ -50,6 +50,8 @@ Welcome to the CS361-KinKornNao wiki!
 *(แทรกรูป diagram ได้ โดยอัปโหลดไปที่ repo แล้วลิงก์รูป เช่น)*
 ```markdown
 ![Initial Architecture](../assets/initial-architecture.png)
+
+---
 
 ## Assumptions
 * ผู้ใช้ทุกคนมีอีเมลที่ยืนยัน (verified) สำหรับรับอีเมลแจ้งเตือน
