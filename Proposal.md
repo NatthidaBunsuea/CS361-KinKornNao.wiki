@@ -51,6 +51,7 @@
 ## Final Architecture Diagram
 ![Final-Architecture-Diagram.png](https://github.com/NatthidaBunsuea/CS361-KinKornNao/blob/main/images/Final-Architecture-Diagram.png)
 
+---
 
 ## Assumptions
 * ผู้ใช้ทุกคนมีอีเมลที่ยืนยัน (verified) สำหรับรับอีเมลแจ้งเตือน
@@ -59,6 +60,8 @@
 * ผู้ใช้ล็อกอินผ่าน Cognito (no social login in v1)
 * Frontend เป็น static SPA โฮสต์บน S3/CloudFront
 
+---
+
 ## Constraints
 * งบประมาณจำกัด เลือกบริการ managed เพื่อเลี่ยงต้นทุนการดูแลโครงข่ายมากเกินไป
 * DynamoDB design constraints ต้องออกแบบ partition key ให้เหมาะสม (userId partition) เพื่อหลีกเลี่ยง hotspot
@@ -66,6 +69,8 @@
 * Latency expectation API response < 500ms สำหรับคำขอ CRUD ปกติ
 * Privacy / Data retention เก็บข้อมูลผู้ใช้ตามนโยบาย (ไม่เก็บ sensitive data เกินจำเป็น)
 * Third-party limits SNS/SES rate limits, Cognito token expiry
+
+---
 
 ## Well-Architected Analysis
 ### สภาพปัจจุบัน: ระบบใช้ S3 สำหรับหน้าเว็บ, API Gateway + JWT/Cognito สำหรับจัดการสิทธิ์,Lambda สำหรับประมวลผล, DynamoDB เก็บข้อมูล, และ SNS ส่งอีเมลแจ้งเตือนเวลา 7:00 น
