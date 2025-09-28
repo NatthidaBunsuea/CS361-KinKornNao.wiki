@@ -48,6 +48,7 @@
 
 ## Initial Architecture Diagram
 ![Initial-Architecture-Diagram.png](https://github.com/NatthidaBunsuea/CS361-KinKornNao/blob/main/images/Initial-Architecture-Diagram.png)
+## Final Architecture Diagram
 ![Final-Architecture-Diagram.png](https://github.com/NatthidaBunsuea/CS361-KinKornNao/blob/main/images/Final-Architecture-Diagram.png)
 
 
