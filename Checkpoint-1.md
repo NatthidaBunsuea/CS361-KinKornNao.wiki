@@ -37,7 +37,7 @@
 
 ---
 
-### 📊 Progress Report
+### Progress Report
 
 **🔎 GitHub Repo Status**  
 - Issues ทั้งหมด: 17 → เสร็จแล้ว 6  
@@ -105,5 +105,42 @@ Pain Points ที่พบ:
   - **Security:** Cognito ยืนยันตัวตน/ควบคุมสิทธิ์  
   - **Reliability:** DynamoDB ทนทานและ scale ได้  
   - **Performance Efficiency:** Query <200ms, response <2s  
+
+---
+
+# คุณลักษณะตาม Well-Architected Pillars
+
+## Frontend – โครงสร้างหน้าเว็บ (Login + Dashboard)
+- **Operational Excellence:** แยกหน้าจอและคอมโพเนนต์ชัดเจน → ดูแลง่าย เตรียมทางสำหรับ CI/CD และการเทสต์อัตโนมัติ  
+- **Performance Efficiency:** เสิร์ฟเป็น static asset (S3 hosting) → โหลดเร็ว เหมาะกับ Single Page Application (SPA)  
+- **Cost Optimization:** ไม่มีเซิร์ฟเวอร์ถาวร → จ่ายตาม storage และ traffic เท่านั้น  
+
+---
+
+## DynamoDB Table
+- **Performance Efficiency:** ใช้ NoSQL ที่เหมาะกับ query แบบ key-value → อ่าน/เขียนเร็ว latency ต่ำ  
+- **Reliability:** DynamoDB เป็น managed service, multi-AZ → ลดจุดล้มเหลวของระบบ  
+- **Cost Optimization:** Serverless pay-per-request → เหมาะกับ traffic ที่ยังไม่คงที่  
+
+---
+
+## S3 (Static Hosting)
+- **Performance Efficiency:** เสิร์ฟไฟล์ static (HTML, CSS, JS) latency ต่ำ → ตอบโจทย์ SPA  
+- **Cost Optimization:** จ่ายตาม storage/traffic → ไม่มีค่าใช้จ่ายจากการรันเซิร์ฟเวอร์ถาวร  
+- **Reliability:** Managed service redundancy หลาย AZ → ข้อมูลทนทาน ไม่สูญหายง่าย  
+
+---
+
+## API Gateway
+- **Security:** ใช้ JWT Authorizer/Cognito Authorizer → ตรวจสอบสิทธิ์ก่อนถึง Lambda  
+- **Operational Excellence:** แยกเส้นทาง (path), stage, version → ทดสอบและ debug ได้ง่าย  
+- **Cost Optimization:** คิดเงินตามจำนวน request → เหมาะกับโหลดที่ไม่คงที่  
+
+---
+
+## Cognito (Authentication/Authorization)
+- **Security:** รองรับ OIDC/JWT, Password Policy, MFA → มาตรฐานสูงด้านความปลอดภัย  
+- **Reliability:** User Pool เป็น managed multi-AZ → ให้บริการต่อเนื่องแม้บาง AZ มีปัญหา  
+- **Operational Excellence:** แยกการจัดการ Auth ออกจากแอป → ลดภาระการเขียนโค้ด auth เอง  
 
 ---
