@@ -47,19 +47,17 @@
 
 ---
 
-### ⭐ Situation (สถานการณ์)
+### Situation
 
 เริ่มจาก mockup และ requirement ของผู้ใช้ → ยังไม่มีระบบจริง  
 Pain Points ที่พบ:  
-- ผู้ใช้ยังไม่สามารถล็อกอิน/ผูกบัญชีได้  
+- ผู้ใช้ยังไม่สามารถล็อกอิน/ผูกบัญชีด้วยCognitoได้  
 - ไม่มีการบันทึก/อัปเดตสต๊อกที่เชื่อถือได้  
 - UI ยังไม่เชื่อมต่อ backend  
 
-*(เกี่ยวข้องกับ Reliability, Security)*  
-
 ---
 
-### 🎯 Task (เป้าหมาย)
+### Task
 
 - สร้างระบบฐานข้อมูล DynamoDB (วัตถุดิบ, เมนู, ประวัติการใช้งาน)  
 - พัฒนา Frontend 6 หน้า และเชื่อม API  
@@ -69,11 +67,9 @@ Pain Points ที่พบ:
   - Authentication ผ่านทุก test case (login/logout)  
   - ความก้าวหน้าโครงการเพิ่มขึ้นอย่างน้อย 30%  
 
-*(เกี่ยวข้องกับ Performance Efficiency, Security)*  
-
 ---
 
-### ⚙️ Action (การลงมือทำ)
+### Action
 
 1. **Database Layer**  
    - ออกแบบและสร้าง DynamoDB 4 ตาราง  
@@ -98,7 +94,7 @@ Pain Points ที่พบ:
 
 ---
 
-### 📈 Result (ผลลัพธ์)
+### Result 
 
 - Frontend 6 หน้าเสร็จและเชื่อม API ได้จริง  
 - DynamoDB 4 ตารางพร้อมใช้งาน (latency <200ms/req)  
