@@ -4,7 +4,9 @@
 
 ![Issues-1](https://github.com/NatthidaBunsuea/CS361-KinKornNao/blob/main/images/Issues-1.jpg)
 
-![Issues-2](../images/Issues-2.jpg)
+
+![Issues-2](https://github.com/NatthidaBunsuea/CS361-KinKornNao/blob/main/images/Issues-2.jpg)
+
 
 ---
 
