@@ -2,7 +2,7 @@
 
 **ช่วงเวลาดำเนินการ:** 5 กันยายน 2568 - 28 กันยายน 2568  
 
-![Issues-1](../images/Issues-1.jpg)
+![Issues-1](https://github.com/NatthidaBunsuea/CS361-KinKornNao/blob/main/images/Issues-1.jpg)
 
 ![Issues-2](../images/Issues-2.jpg)
 
