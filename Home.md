@@ -10,5 +10,5 @@ Welcome to the CS361-KinKornNao wiki!
 3. **6609650335** ณัฏฐ์ เพิ่มกิตติกุล / Nat Pemkittikul - 6609650335
 4. **6609650756** อานุภาพ อนุรักษ์สยาม / [ArnuparpAnuraksiam](https://github.com/ArnuparpAnuraksiam)  
 5. **6609650137** กชพร หาวิรส / [Kotchapawn Harwiros-6609650137](https://github.com/TitleHarwiros)
-6. **6609650574** ภูมิภัทร แสนทองแก้ว  
+6. **6609650574** ภูมิภัทร แสนทองแก้ว [Pumipat Santhongkaew-6609650574](https://github.com/Pumipat-Santhongkaew)
 
