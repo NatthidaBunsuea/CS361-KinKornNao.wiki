@@ -47,11 +47,9 @@
 ---
 
 ## Initial Architecture Diagram
-*(แทรกรูป diagram ได้ โดยอัปโหลดไปที่ repo แล้วลิงก์รูป เช่น)*
-```markdown
-![Initial Architecture](../assets/initial-architecture.png)
+![Initial Architecture Diagram](https://github.com/NatthidaBunsuea/CS361-KinKornNao/blob/main/images/Initial Architecture Diagram.png)
+![Final Architecture Diagram](https://github.com/NatthidaBunsuea/CS361-KinKornNao/blob/main/images/Final Architecture Diagram.png)
 
----
 
 ## Assumptions
 * ผู้ใช้ทุกคนมีอีเมลที่ยืนยัน (verified) สำหรับรับอีเมลแจ้งเตือน
