@@ -47,9 +47,9 @@
 ---
 
 ## Initial Architecture Diagram
-![Initial-Architecture-Diagram.png](https://github.com/NatthidaBunsuea/CS361-KinKornNao/blob/main/images/Initial-Architecture-Diagram.png)
-## Final Architecture Diagram
 ![Final-Architecture-Diagram.png](https://github.com/NatthidaBunsuea/CS361-KinKornNao/blob/main/images/Final-Architecture-Diagram.png)
+## Final Architecture Diagram
+![Initial-Architecture-Diagram.png](https://github.com/NatthidaBunsuea/CS361-KinKornNao/blob/main/images/Initial-Architecture-Diagram.png)
 
 ---
 
@@ -148,3 +148,98 @@
 * * ลบข้อมูลชั่วคราวด้วย TTL
 * * ปิดทรัพยากร dev ที่ไม่ใช
 * * รวม Log/Metric และตั้งนโยบาย retention
+
+---
+
+# Development / Improvement Plan
+
+## Checkpoint #1 (สัปดาห์ที่ 5–6)  
+**ช่วงเวลา:** หลังส่ง Proposal ก่อนสัปดาห์ 6  
+
+### Frontend  
+- สร้างโครงร่างหน้าเว็บเบื้องต้น (Login ปรับปรุง, Dashboard แสดงรายการวัตถุดิบ และสรุปผลรายสัปดาห์)  
+- เพิ่ม UI สำหรับดูรายละเอียดสินค้า + วันหมดอายุ  
+- เชื่อมต่อ API Gateway แบบ mock / Lambda stub เพื่อลอง flow  
+
+### Backend  
+- ออกแบบ **DynamoDB Schema**  
+  - `userId`, `itemId`, `expiryDate`  
+- พัฒนา Lambda สำหรับ **CRUD** (เพิ่ม/ลบ/แก้ไข/ดึงรายการวัตถุดิบ)  
+
+### Cloud / Infra  
+- ตั้งค่า **Cognito User Pool** (สมัครสมาชิก/ล็อกอิน)  
+- สร้าง **API Gateway (HTTP API)** และเชื่อมกับ Lambda  
+- ตั้งค่า **S3 Hosting** สำหรับ Frontend (Dev environment)  
+
+**เป้าหมาย:**  
+ระบบสามารถ Login และจัดการข้อมูลใน DynamoDB ผ่าน API ได้ (ฟังก์ชันหลัก ≥ 30%)  
+
+---
+
+## Checkpoint #2 (สัปดาห์ที่ 10–11)  
+**ช่วงเวลา:** หลังส่งงาน #1 ก่อนสัปดาห์ 11  
+
+### Frontend  
+- เพิ่มการแสดงผลแจ้งเตือน (Warning: ใกล้หมดอายุ / Expired)  
+
+### Backend  
+- ใช้ **Lambda Schedule (EventBridge)** ตรวจสอบสินค้าใกล้หมดอายุ (3 วัน) และ expired  
+- ส่งแจ้งเตือนผ่าน **SNS/SES** ไปยัง Email ผู้ใช้  
+
+### Cloud / Infra  
+- เพิ่ม **CI/CD Pipeline** (GitHub Actions → S3 + Lambda deploy)  
+- Monitor ผ่าน **CloudWatch** (Logs, Metrics, Alarms)  
+
+**เป้าหมาย:**  
+ระบบแจ้งเตือนทำงานจริง รองรับผู้ใช้หลายคน ฟังก์ชันครบ ≥ 70%  
+
+---
+
+## Final (สัปดาห์ที่ 15)  
+**ช่วงเวลา:** หลังส่งงาน #2 สัปดาห์ 15  
+
+### Frontend  
+- UI สมบูรณ์และ Responsive  
+
+### Backend  
+- ปรับปรุง Query (เช่น **DynamoDB Index**) ให้ทำงานเร็วขึ้น  
+- เพิ่มฟังก์ชันเสริม เช่น  
+  - แนะนำเมนูจากวัตถุดิบที่มี  
+  - แชร์รายการกับเพื่อน/คนในบ้าน  
+
+### Cloud / Infra  
+- Optimize Security (CORS allow เฉพาะ Domain จริง, SES ออกจาก Sandbox)  
+- Load Testing + Tuning (DynamoDB, Lambda Timeout)  
+
+**เป้าหมาย:**  
+Demo ระบบครบ 100% ตาม Objectives + วิเคราะห์ตาม Well-Architected Framework  
+
+---
+
+# Success Criteria  
+
+## Functional Success  
+- ผู้ใช้สามารถ Login/Logout ได้ Token ถูกต้อง, Session ทำงาน  
+- สามารถเพิ่ม/ลบ/แก้ไข วัตถุดิบ → ข้อมูลเก็บใน DynamoDB ถูกต้อง  
+- ดูรายการวัตถุดิบ + วันหมดอายุ แสดงตรงกับ DB  
+- ระบบส่ง Email แจ้งเตือน วัตถุดิบใกล้หมดอายุ/หมดอายุ (เวลา 07:00 น.)  
+- ระบบสามารถแนะนำเมนูจากวัตถุดิบที่มี  
+- ระบบสามารถดูหน้า Dashboard สรุปผลรายสัปดาห์  
+- ระบบสามารถแชร์วัตถุดิบร่วมกันระหว่างคนในครอบครัวได้  
+
+## Technical Success  
+- Uptime ≥ 99% (ตาม CloudWatch Logs)  
+- Response Time ของ API (CRUD) ≤ 500ms เฉลี่ย  
+- DynamoDB Query Latency ≤ 50ms ต่อ Request  
+
+## Team/Process Success  
+- สมาชิกทุกคนมี Contribution ใน GitHub (Commits, Issues, PR)  
+- ใช้ Wiki อัปเดต Progress ชัดเจนในแต่ละ Checkpoint  
+- ระบบพัฒนาเสร็จ ≥ 90% ของ Objectives ที่ตั้งไว้  
+
+## Well-Architected Alignment  
+- **Security:** Authentication ผ่าน Cognito + IAM roles จำกัดสิทธิ  
+- **Reliability:** Lambda Stateless, Retry Mechanism, Error Logs  
+- **Performance Efficiency:** DynamoDB Keys ถูกต้อง, On-demand Scaling  
+- **Operational Excellence:** Monitoring ผ่าน CloudWatch + CI/CD Pipeline  
+- **Cost Optimization:** ใช้ Serverless (จ่ายตามใช้จริง ไม่ต้องมี EC2)  
