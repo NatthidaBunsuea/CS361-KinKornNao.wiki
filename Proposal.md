@@ -51,6 +51,28 @@
 ## Final Architecture Diagram
 ![Initial-Architecture-Diagram.png](https://github.com/NatthidaBunsuea/CS361-KinKornNao/blob/main/images/Initial-Architecture-Diagram.png)
 
+## Final Architecture Diagram (Detailed Explanation)
+
+Final Architecture Diagram ของพวกเราได้มีการปรับปรุงและขยายจาก Initial Architecture Diagram ตามนี้  
+
+### Lambda Functions
+ใน Initial Architecture Diagram ระบบมีเพียงสองฟังก์ชันหลัก ได้แก่ **InventoryHandlerFunction** สำหรับการทำงานด้าน CRUD (Create, Read, Update, Delete) กับข้อมูลวัตถุดิบใน DynamoDB และ **ExpiryCheckFunction** สำหรับตรวจสอบวันหมดอายุของวัตถุดิบเพื่อนำไปสู่การแจ้งเตือนอัตโนมัติผ่านอีเมล ขณะที่ใน Final Architecture Diagram ได้มีการเพิ่มอีกสามฟังก์ชันใหม่เพื่อให้ระบบรองรับความต้องการตาม proposal ได้ครบถ้วน ได้แก่ **SuggestMenuFunction** สำหรับการประมวลผลและแนะนำเมนูจากวัตถุดิบที่มีอยู่ในฐานข้อมูล **ShareInventoryFunction** สำหรับการแชร์รายการวัตถุดิบกับสมาชิกครอบครัวหรือผู้ใช้รายอื่นที่ได้รับสิทธิ์ และ **AnalyticsFunction** สำหรับวิเคราะห์ข้อมูลการใช้วัตถุดิบในเชิงสถิติและแนวโน้มการใช้งาน  
+
+### การเชื่อมต่อ Notification
+Initial Architecture Diagram มีเส้นทางการแจ้งเตือนที่ค่อนข้างเรียบง่าย โดย **ExpiryCheckFunction** จะส่งผลลัพธ์เข้าสู่ SNS และกระจายออกไปยังอีเมลผู้ใช้โดยตรง ซึ่งแม้จะใช้งานได้ แต่ยังขาดกลไกจัดคิวและการ retry หากเกิดความล้มเหลว ใน Final Architecture Diagram ได้มีการปรับปรุงโฟลว์โดยเพิ่ม **EventBridge** เข้ามาเป็นตัวตั้งเวลาสำหรับการเรียกใช้งาน ExpiryCheckFunction และเสริม **SQS** เข้ามาเป็นตัวกลางในการจัดคิวข้อความก่อนที่จะเข้าสู่ Lambda จากนั้นจึงส่งต่อไปยัง SNS และอีเมล วิธีการนี้ช่วยให้ระบบมีความทนทานต่อความผิดพลาดมากขึ้น รองรับการ retry และสามารถขยายการทำงานได้ดีกว่าเดิม  
+
+### การวิเคราะห์ข้อมูล
+ใน Initial Architecture Diagram ระบบยังไม่มีองค์ประกอบสำหรับการวิเคราะห์ข้อมูลเชิงลึก ผู้ใช้จึงยังไม่สามารถดูสถิติการใช้งานหรือแนวโน้มได้ ส่วนใน Final Architecture Diagram ได้เพิ่ม **Amazon Athena** เข้ามาเป็นเครื่องมือหลักสำหรับการ query และวิเคราะห์ข้อมูล โดย Athena จะทำงานร่วมกับข้อมูลที่จัดเก็บไว้ใน S3 ทำให้สามารถสร้างรายงานและสรุปผลเชิงสถิติ เช่น วัตถุดิบที่หมดอายุบ่อยที่สุด วัตถุดิบที่ใช้มากที่สุด และกราฟแนวโน้มการใช้ในแต่ละเดือน ส่งผลให้ผู้ใช้สามารถนำข้อมูลไปปรับปรุงการจัดการวัตถุดิบในบ้านได้จริง  
+
+### Database
+ทั้งสองเวอร์ชันใช้ **DynamoDB** เป็นฐานข้อมูลหลักสำหรับเก็บข้อมูลวัตถุดิบ และมี **S3** สำหรับเก็บ log อยู่แล้ว อย่างไรก็ตาม Final Architecture Diagram ได้ขยายขีดความสามารถโดยการเชื่อม Athena เข้ากับ S3 เพื่อใช้สำหรับการประมวลผลและวิเคราะห์ข้อมูลย้อนหลัง ไม่เพียงแต่จัดเก็บ แต่ยังสามารถนำข้อมูลไปใช้ในการวิเคราะห์และทำ Dashboard ได้อีกด้วย  
+
+### Tracking & Access
+Initial Architecture Diagram แยก **CloudWatch** และ **IAM** ออกมาในส่วนของ Tracking & Access เพื่อดูแลการตรวจสอบและกำหนดสิทธิ์การเข้าถึงของระบบ แต่ยังคงมีข้อจำกัดเรื่องความชัดเจนและการเชื่อมโยง ใน Final Architecture Diagram ยังคงใช้ CloudWatch และ IAM เช่นเดิม แต่ได้มีการจัดโครงสร้างและเชื่อมโยงให้ชัดเจนขึ้น CloudWatch สามารถติดตาม log และ metric ของ Lambda ทุกตัวได้ละเอียดกว่าเดิม และ IAM ได้มีการปรับให้เป็น **least-privilege** ตามหน้าที่ของแต่ละฟังก์ชัน เพื่อเพิ่มความปลอดภัยในการเข้าถึงข้อมูล  
+
+### โฟลว์การทำงาน
+Initial Architecture Diagram มีเพียงโครงสร้างพื้นฐานสำหรับการทำงานหลัก ได้แก่ การ Login การจัดการข้อมูลวัตถุดิบ และการแจ้งเตือนอีเมล ขณะที่ Final Architecture Diagram ได้ยกระดับการทำงานให้ครอบคลุม feature ตามที่ระบุไว้ใน proposal อย่างครบถ้วน ไม่ว่าจะเป็นการแนะนำเมนู การแชร์ inventory ระหว่างผู้ใช้หลายคน และการทำ analytics เพื่อแสดงผลเป็น dashboard หรือรายงานสรุป ทำให้ Final Architecture Diagram สอดคล้องกับเป้าหมายของ Final milestone ที่ระบบจะต้องมีฟังก์ชันครบถ้วนและพร้อมใช้งานจริง  
+
 ---
 
 ## Assumptions
@@ -73,81 +95,107 @@
 ---
 
 ## Well-Architected Analysis
-### สภาพปัจจุบัน: ระบบใช้ S3 สำหรับหน้าเว็บ, API Gateway + JWT/Cognito สำหรับจัดการสิทธิ์,Lambda สำหรับประมวลผล, DynamoDB เก็บข้อมูล, และ SNS ส่งอีเมลแจ้งเตือนเวลา 7:00 น
-1. Operational Excellence (ประสิทธิภาพในการดำเนินงาน)
-* **จุดแข็ง:**
-* * โค้ดแยกเป็นฟังก์ชันชัดเจน
-* * มี CloudWatch Logs ตรวจสอบการทำงาน
-* * การอัพเดตระบบทำได้ง่าย
-* **จุดอ่อน:**
-* * ยังไม่มีเอกสารขั้นตอนแก้ปัญหา (Runbook/Playbook)
-* * ระบบ CI/CD ยังไม่ครบวงจร
-* **แนวทางปรับปรุง:**
-* * ใช้ GitHub Actions ท า lint, test, และ deploy จาก dev → prod
-* * จัดเก็บ Log เป็น structured พร้อมใส่รหัสติดตาม (Correlation ID)
-* * ทำหน้า Health Check / Status Page
-* * เขียน Runbook แก้ปัญหาต่าง ๆ
-2. Security (ความปลอดภัย)
-* **จุดแข็ง:** 
-* * ใช้ Cognito + JWT ตรวจสอบผู้ใช้
-* * API Gateway มี Authorizer
-* * หน้าเว็บ S3 static hosting ปลอดภัย
-* **จุดอ่อน:**
-* * สิทธิ์IAM อาจกว้างเกิน ไม่ได้กำหนดเฉพาะเจาะจง
-* * การจัดการ secret หรือ parameter ยังไม่ชัดเจน
-* * การตั้ค่า CORS ผิดพลาด อาจทำให้เกิด 401
-* **แนวทางปรับปรุง:**
-* * กำหนด IAM แบบ least-privilege ให้ Lambda, DynamoDB, SNS
-* * เก็บ secret/parameter ใน SSM Parameter Store
-* * ควบคุม CORS ให้อนุญาตเฉพาะ origin ที่จำเป็น
-* * จัดการ Token ฝั่งหน้าเว็บให้รองรับการหมดอายุและรีเฟรช
-3. Reliability (ความเสถียร)
-* **จุดแข็ง:**
-* * ใช้ Serverless ลดจุดล้มเหลว
-* * AWS ให้บริการ Multi-AZ อยู่แล้ว
-* **จุดอ่อน:**
-* * ระบบแจ้งเตือนยังไม่มี Retry/DLQ
-* * การเขียนข้อมูลซ้ำายังไม่ได้ป้องกัน
-* * ไม่มี Alarm ติดตาม SLA
-* **แนวทางปรับปรุง:**
-* * ตั้ง DLQ + Retry สำหรับ Lambda และ SNS
-* * ใช้ Idempotency Key ป้องกันเขียนซ้ำ
-* * ทำ CloudWatch Alarm สำหรับ 5xx, latency, throttling
-* * Backup และ export ข้อมูลส าคัญเป็นประจำ
-4. Performance Efficiency (ประสิทธิภาพ)
-* **จุดแข็ง:**
-* * DynamoDB ตอบสนองเร็ว
-* * Lambda scale อัตโนมัติ
-* **จุดอ่อน:**
-* * Schema หรือIndex อาจยังไม่เหมาะกับ use case หลายมิติ
-* * ไม่มี caching
-* * Cold start ของ Lambda ยังไม่ได้คำนึงถึง
-* **แนวทางปรับปรุง:**
-* * ออกแบบ Primary Key หรือ Sort Key และ GSI ให้เหมาะกับ use case
-* * Query เฉพาะ field ที่ต้องใช
-* * เปิด short-lived cache สำหรับอ่านข้อมูลบ่อย
-* * ปรับ Lambda memory และ Node version ให้เหมาะสม
-5. Cost Optimization (การใช้ค่าใช้จ่ายอย่างเหมาะสม)
-* **จุดแข็ง:**
-* * จ่ายตามที่ใช้จริง ไม่มีเซิร์ฟเวอร์ค้าง
-* **จุดอ่อน:**
-* * ยังไม่มี Budget/Alert
-* * Provisioned RCU/WCU ไม่ถูกคำนึงถึง
-* * งาน Batch/Scan เสี่ยงค่าใช้จ่ายบานปลาย
-* **แนวทางปรับปรุง:**
-* * ตั้ง AWS Budgets + Alarm
-* * ใช้ On-demand / ปรับ RCU/WCU ให้เหมาะสม
-* * ลดการ Scan/Batch write-read ขนาดใหญ่
-6. Sustainability (ความยั่งยืน)
-* **จุดแข็ง:**
-* * Serverless ใช้ทรัพยากรตามจำป็น
-* **จุดอ่อน:**
-* * ไม่มีการตรวจงานที่ซ้ำกัน
-* * ไม่มีนโยบายล้างข้อมูลชั่วคราว
-* **แนวทางปรับปรุง:**
-* * ลบข้อมูลชั่วคราวด้วย TTL
-* * ปิดทรัพยากร dev ที่ไม่ใช
-* * รวม Log/Metric และตั้งนโยบาย retention
+### สภาพปัจจุบัน:  
+ระบบประกอบด้วย **S3** สำหรับ Frontend Hosting, **API Gateway + Cognito** สำหรับการจัดการสิทธิ์ผู้ใช้, **Lambda Functions** หลายตัวสำหรับการประมวลผล (InventoryHandler, ExpiryCheck, SuggestMenu, ShareInventory, Analytics), **DynamoDB** สำหรับฐานข้อมูลหลัก, **S3 Log Bucket + Athena** สำหรับเก็บและวิเคราะห์ข้อมูลย้อนหลัง, **EventBridge + SQS** สำหรับการตั้งเวลาและจัดคิวแจ้งเตือน, **SNS** สำหรับส่งอีเมล และใช้ **CloudWatch + IAM** สำหรับการติดตามและควบคุมสิทธิ์  
+
+1. **Operational Excellence (ประสิทธิภาพในการดำเนินงาน)**  
+* **จุดแข็ง:**  
+  * ระบบแยกเป็น Lambda หลายฟังก์ชันตามหน้าที่ → ง่ายต่อการดูแลและขยาย  
+  * มี **CloudWatch Logs** สำหรับตรวจสอบการทำงานของแต่ละ Lambda  
+  * การ Deploy บน Serverless ทำให้ปรับปรุงระบบได้รวดเร็ว  
+
+* **จุดอ่อน:**  
+  * ยังไม่มี Runbook/Playbook สำหรับการแก้ไขปัญหา  
+  * ระบบ CI/CD ยังไม่ถูกระบุชัดเจน  
+  * ยังไม่มี Health Check/Status Page ให้ผู้ใช้ตรวจสอบสถานะระบบ  
+
+* **แนวทางปรับปรุง:**  
+  * ใช้ **GitHub Actions** หรือ Pipeline สำหรับ lint, test, deploy → Prod  
+  * เก็บ Logs แบบ Structured พร้อม Correlation ID  
+  * เพิ่ม Health Check API / Status Dashboard  
+  * จัดทำ Runbook สำหรับ Incident Response  
+
+2. **Security (ความปลอดภัย)**  
+* **จุดแข็ง:**  
+  * ใช้ **Cognito** สำหรับ Authentication (JWT token)  
+  * API Gateway + Authorizer ช่วยกรองการเข้าถึง  
+  * IAM แยกการใช้งาน + CloudWatch ติดตาม  
+
+* **จุดอ่อน:**  
+  * สิทธิ์ IAM อาจยังกว้างเกิน (บาง Lambda อาจเข้าถึงได้มากกว่าที่จำเป็น)  
+  * ยังไม่มีการจัดการ Secrets/Parameters ที่ชัดเจน  
+  * CORS อาจยังเปิดกว้างเกินไป  
+
+* **แนวทางปรับปรุง:**  
+  * ปรับ IAM เป็น **Least-Privilege per Lambda**  
+  * เก็บ Secrets/Config ใน **SSM Parameter Store / Secrets Manager**  
+  * ตั้งค่า CORS ให้เฉพาะ Origin ที่อนุญาต  
+  * Refresh token flow ให้รองรับ Session หมดอายุ  
+
+3. **Reliability (ความเสถียร)**  
+* **จุดแข็ง:**  
+  * ใช้ **EventBridge + SQS** ช่วยให้ระบบแจ้งเตือนทนทานและรองรับ Retry  
+  * Lambda Stateless ทำให้ scale ได้อัตโนมัติ  
+  * Multi-AZ โดย AWS  
+
+* **จุดอ่อน:**  
+  * บาง Lambda ยังไม่ได้ออกแบบ Idempotency Key → เสี่ยงต่อการเขียนข้อมูลซ้ำ  
+  * ยังไม่มี SLA Alarm สำหรับ Latency หรือ Error Rate  
+  * ระบบ Backup ของ DynamoDB/S3 ยังไม่ถูกระบุ  
+
+* **แนวทางปรับปรุง:**  
+  * ตั้ง **DLQ** สำหรับ Lambda และ SQS  
+  * เพิ่ม **Idempotency Key** สำหรับการเขียนข้อมูล  
+  * ทำ **CloudWatch Alarm** สำหรับ 5xx, Latency, Throttling  
+  * ใช้ DynamoDB Backup + S3 Versioning  
+
+4. **Performance Efficiency (ประสิทธิภาพ)**  
+* **จุดแข็ง:**  
+  * **DynamoDB** ตอบสนองเร็ว และ scale อัตโนมัติ  
+  * Lambda สามารถแยกการทำงานเป็นหลาย function ลดภาระงานเดี่ยว  
+  * ใช้ **Athena** สำหรับ Query ข้อมูลย้อนหลัง → ไม่ต้องทำ Data Pipeline เอง  
+
+* **จุดอ่อน:**  
+  * Query บางกรณีอาจช้า ถ้า Schema/Index ไม่ออกแบบตาม Use case  
+  * ไม่มี Caching layer สำหรับ Query ที่ถูกเรียกซ้ำบ่อย  
+  * Cold start Lambda อาจส่งผลต่อ Latency  
+
+* **แนวทางปรับปรุง:**  
+  * ออกแบบ Partition Key + Sort Key ให้เหมาะสมกับ Query หลัก  
+  * เพิ่ม GSI สำหรับ Query หลายมิติ  
+  * ใช้ Caching (เช่น DAX หรือ CloudFront) สำหรับ Query บ่อย  
+  * ปรับ Memory + Runtime ของ Lambda ให้เหมาะสม  
+
+5. **Cost Optimization (การใช้ค่าใช้จ่ายอย่างเหมาะสม)**  
+* **จุดแข็ง:**  
+  * ใช้ **Serverless** → จ่ายตามการใช้งานจริง  
+  * ไม่มีค่าใช้จ่ายสำหรับเซิร์ฟเวอร์ Idle  
+
+* **จุดอ่อน:**  
+  * ยังไม่มี **Budget Alarm** เพื่อตรวจสอบค่าใช้จ่าย  
+  * DynamoDB Scan/Batch อาจใช้ต้นทุนสูงถ้าออกแบบไม่ดี  
+  * การใช้ Athena แบบ Query ใหญ่ ๆ อาจสิ้นเปลือง  
+
+* **แนวทางปรับปรุง:**  
+  * ตั้ง **AWS Budgets + Cost Anomaly Detection**  
+  * ปรับเป็น **On-Demand / Provisioned Capacity** ให้เหมาะสม  
+  * ลด Full Scan ด้วย Index และ Query optimization  
+  * Optimize Athena Query โดย Partition S3 Data  
+
+6. **Sustainability (ความยั่งยืน)**  
+* **จุดแข็ง:**  
+  * ใช้ Serverless → ใช้ทรัพยากรเท่าที่จำเป็น  
+  * ไม่มี EC2 หรือเครื่องที่รันต่อเนื่อง  
+
+* **จุดอ่อน:**  
+  * ไม่มีนโยบายลบข้อมูล Log ที่หมดอายุ  
+  * ยังไม่มีระบบ TTL สำหรับข้อมูลที่ไม่จำเป็น  
+
+* **แนวทางปรับปรุง:**  
+  * ตั้ง TTL บน DynamoDB เพื่อลบข้อมูลที่ไม่ใช้  
+  * กำหนด **Log Retention Policy** ใน CloudWatch  
+  * ปิด Resource Dev/Testing ที่ไม่ได้ใช้งาน  
+
 
 ---
 
