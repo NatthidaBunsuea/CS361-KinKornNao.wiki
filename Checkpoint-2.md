@@ -9,7 +9,7 @@
 1. **Code Script EventHandler (Lambda Event Handler)**
    - พัฒนา EventHandler สำหรับจัดการเหตุการณ์ (Events) ภายในระบบ เช่น การเพิ่ม/แก้ไข/ลบวัตถุดิบ  
    - รองรับการ Trigger จาก AWS Lambda และ API Gateway  
-   - เขียน Script เพื่อประมวลผลเหตุการณ์แบบอัตโนมัติ เช่น การอัปเดตสต๊อกวัตถุดิบ หรือแจ้งเตือนหมดอายุ  
+   - เขียน Script เพื่อประมวลผลเหตุการณ์แบบอัตโนมัติ เช่น การอัปเดตรายการวัตถุดิบ หรือแจ้งเตือนหมดอายุ  
    - ทดสอบ Event Flow และ Integration ระหว่าง Service สำเร็จครบวงจร  
 
 2. **Code Script Notification (Email Notification via SNS/SES)**
@@ -28,7 +28,7 @@
 4. **วางแผนจัดการ Feature ที่เหลือ**
    - วิเคราะห์และจัดลำดับความสำคัญของ Feature ที่ยังไม่สมบูรณ์  
    - แบ่ง Feature ตามหมวด เช่น Integration, Optimization, Analytics  
-   - จัดทำแผนการพัฒนาใน Checkpoint 3 พร้อมกำหนด Timeline และผู้รับผิดชอบ  
+   - จัดทำแผนการพัฒนาใน Final พร้อมกำหนด Timeline และผู้รับผิดชอบ  
 
 5. **เปิดใช้งาน Service หลัก:** Lambda, SNS, CloudWatch, IAM Roles & Policies  
 
@@ -45,8 +45,8 @@
 
 ### Situation
 
-หลังจาก Checkpoint 1 ระบบหลักทำงานได้ครบในส่วนของฐานข้อมูลและ UI  
-แต่ยังไม่มีระบบตรวจสอบสถานะหรือแจ้งเตือนอัตโนมัติ  
+หลังจาก Checkpoint 1 ระบบหลักทำงานได้ครบในส่วนของฐานข้อมูลและ UX/UI  
+แต่ยังไม่มีระบบตรวจสอบสถานะหรือแจ้งเตือนวัตถุดิบหมดอายุอัตโนมัติ  
 
 **Pain Points ที่พบ:**  
 - ขาดระบบแจ้งเตือนเมื่อเกิด Error หรือ Event ผิดพลาด  
