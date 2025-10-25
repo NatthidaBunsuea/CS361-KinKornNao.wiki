@@ -60,7 +60,7 @@
 - พัฒนา Script สำหรับ EventHandler และ Notification  
 - เปิดใช้งาน CloudWatch สำหรับเก็บ Log และ Metrics  
 - ตั้งค่า Alarm และ SNS สำหรับแจ้งเตือนอัตโนมัติ  
-- วางแผน Feature ที่เหลือสำหรับ Checkpoint ถัดไป  
+- วางแผน Feature ที่เหลือสำหรับ Final  
 - **KPI:**  
   - Event Trigger latency < 1.5s  
   - Notification success rate ≥ 98%  
@@ -77,7 +77,7 @@
    - เพิ่มระบบ logging สำหรับแต่ละ Event  
 
 2. **Notification**
-   - ใช้ AWS SNS สำหรับส่งข้อความแจ้งเตือน  
+   - ใช้ AWS SNS สำหรับส่งข้อความแจ้งเตือนผ่านอีเมล  
    - เพิ่ม retry mechanism กรณีส่งไม่สำเร็จ  
    - ทดสอบระบบ end-to-end ระหว่าง Event → SNS → User  
 
@@ -88,7 +88,7 @@
 
 4. **Feature Planning**
    - สรุป Feature ที่เหลือและจัดลำดับ Priority  
-   - แบ่งกลุ่มงานใน Checkpoint 3 (Integration, Testing, Optimization)  
+   - แบ่งกลุ่มงานใน Final (Integration, Testing, Optimization)  
    - กำหนดผู้รับผิดชอบในแต่ละกลุ่มงาน  
 
 ---
