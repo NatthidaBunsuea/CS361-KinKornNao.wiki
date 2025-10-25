@@ -12,7 +12,7 @@
    - เขียน Script เพื่อประมวลผลเหตุการณ์แบบอัตโนมัติ เช่น การอัปเดตสต๊อกวัตถุดิบ หรือแจ้งเตือนหมดอายุ  
    - ทดสอบ Event Flow และ Integration ระหว่าง Service สำเร็จครบวงจร  
 
-2. **Code Script Notification**
+2. **Code Script Notification (Email Notification via SNS/SES)**
    - พัฒนา Notification System เชื่อมต่อกับ AWS SNS สำหรับส่งการแจ้งเตือนอัตโนมัติ  
    - ออกแบบฟังก์ชันรองรับการแจ้งเตือนหลายประเภท เช่น หมดอายุ, การเพิ่มข้อมูล, หรือข้อผิดพลาดของระบบ  
    - มีระบบ Logging และ Retry กรณีส่งไม่สำเร็จ  
@@ -97,7 +97,7 @@
 - EventHandler และ Notification ทำงานครบวงจร  
 - CloudWatch Monitoring พร้อมใช้งานและแจ้งเตือนอัตโนมัติ  
 - ระบบสามารถตรวจจับ Error และแจ้งเตือนได้แบบเรียลไทม์  
-- ได้แผนการพัฒนา Checkpoint 3 ที่ชัดเจน  
+- ได้แผนการพัฒนา Final ที่ชัดเจน  
 - ความก้าวหน้าโครงการ: **75% → 90% (+15%)**  
 - ระบบมีความพร้อมตามแนวทาง AWS Well-Architected Pillars:  
   - **Security:** ใช้ IAM แยกสิทธิ์เฉพาะ Service  
