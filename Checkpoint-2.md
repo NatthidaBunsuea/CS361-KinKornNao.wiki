@@ -1,25 +1,144 @@
-## Checkpoint #2
-ช่วงเวลาดำเนินการ: 5 กันยายน 2568 - 28 ตุลาคม 2568
+# Checkpoint #2
 
-สิ่งที่ทำสำเร็จในรอบนี้
+ช่วงเวลาการดำเนินการ: 5 กันยายน 2568 - 28 ตุลาคม 2568
 
-1. Event Handler System
-      * เขียน Script สำหรับ EventHandler เพื่อรองรับการทำงานของระบบที่ต้องตอบสนองต่อเหตุการณ์ (Events) ต่าง ๆ
-      * ระบบสามารถรับ Event จากหลายแหล่ง เช่น Lambda หรือ API Gateway และ Trigger ให้โมดูลอื่นทำงานต่อได้อัตโนมัติ
-      * มีการทดสอบ EventFlow ครบทั้ง input/output เพื่อให้แน่ใจว่ากระบวนการเชื่อมต่อระหว่าง Services ทำงานได้จริง
+---
 
-2. Notification System
-      * พัฒนา Code Script Notification สำหรับแจ้งเตือนผู้ใช้เมื่อเกิดเหตุการณ์สำคัญ เช่น วัตถุดิบใกล้หมดอายุ หรือระบบอัปเดตข้อมูล
-      * เชื่อมต่อกับ AWS SNS เพื่อส่งข้อความอัตโนมัติ
-      * มีระบบ logging การแจ้งเตือนและ retry mechanism กรณีส่งไม่สำเร็จ
+### สิ่งที่ทำสำเร็จในรอบนี้
 
-3. CloudWatch Monitoring
-      * ตั้งค่า AWS CloudWatch เพื่อเก็บ Log ของ EventHandler และ Notification System
-      * เพิ่ม Metrics สำคัญ เช่น ErrorRate, Latency, และ InvocationCount
-      * ตั้ง Alarm เพื่อแจ้งเตือนผ่าน SNS หากเกิดความผิดปกติ เช่น Lambda Error หรือ Timeout
-      * Dashboard สำหรับติดตามประสิทธิภาพของระบบแบบเรียลไทม์
+1. **Code Script EventHandler**
+   - พัฒนา EventHandler สำหรับจัดการเหตุการณ์ (Events) ภายในระบบ  
+   - รองรับการ Trigger จาก AWS Lambda และ API Gateway  
+   - เขียน Script เพื่อประมวลผลเหตุการณ์แบบอัตโนมัติ เช่น การอัปเดตสต๊อกวัตถุดิบ หรือแจ้งเตือนหมดอายุ  
+   - ทดสอบ Event Flow และ Integration ระหว่าง Service สำเร็จครบวงจร  
 
-4. วางแผนจัดการ Feature ที่เหลือ
-      * รวบรวมรายการ Feature ที่ยังไม่สมบูรณ์จาก Checkpoint ก่อนหน้า
-      * จัดลำดับความสำคัญของ Feature และกำหนดผู้รับผิดชอบแต่ละส่วน
-      * วางแผนการทำงาน Checkpoint 3 โดยแยกออกเป็น 3 กลุ่มหลัก: System Integration, Testing, และ Final Optimization
+2. **Code Script Notification**
+   - พัฒนา Notification System เชื่อมต่อกับ AWS SNS สำหรับส่งการแจ้งเตือนอัตโนมัติ  
+   - ออกแบบฟังก์ชันรองรับการแจ้งเตือนหลายประเภท เช่น หมดอายุ, การเพิ่มข้อมูล, หรือข้อผิดพลาดของระบบ  
+   - มีระบบ Logging และ Retry กรณีส่งไม่สำเร็จ  
+   - ทดสอบการทำงานร่วมกับ EventHandler และ CloudWatch เรียบร้อย  
+
+3. **CloudWatch Monitoring**
+   - เปิดใช้งาน Amazon CloudWatch สำหรับเก็บ Log และ Metric จาก Lambda Function  
+   - เพิ่ม Metrics สำคัญ เช่น `InvocationCount`, `ErrorRate`, `Duration`  
+   - ตั้งค่า CloudWatch Alarm แจ้งเตือนผ่าน SNS เมื่อระบบมี Error หรือ Timeout  
+   - สร้าง Dashboard เพื่อดูสถานะและประสิทธิภาพระบบแบบเรียลไทม์  
+
+4. **วางแผนจัดการ Feature ที่เหลือ**
+   - วิเคราะห์และจัดลำดับความสำคัญของ Feature ที่ยังไม่สมบูรณ์  
+   - แบ่ง Feature ตามหมวด เช่น Integration, Optimization, Analytics  
+   - จัดทำแผนการพัฒนาใน Checkpoint 3 พร้อมกำหนด Timeline และผู้รับผิดชอบ  
+
+5. **เปิดใช้งาน Service หลัก:** Lambda, SNS, CloudWatch, IAM Roles & Policies  
+
+---
+
+### Progress Report
+
+**🔎 GitHub Repo Status**  
+- Issues ทั้งหมด: 21 → เสร็จแล้ว 9  
+  - Bug: 1 (แก้ไขแล้ว)  
+  - Enhancement: 8 (ปิดแล้ว 5, กำลังทำ 3)  
+
+---
+
+### Situation
+
+หลังจาก Checkpoint 1 ระบบหลักทำงานได้ครบในส่วนของฐานข้อมูลและ UI  
+แต่ยังไม่มีระบบตรวจสอบสถานะหรือแจ้งเตือนอัตโนมัติ  
+
+**Pain Points ที่พบ:**  
+- ขาดระบบแจ้งเตือนเมื่อเกิด Error หรือ Event ผิดพลาด  
+- ไม่มีเครื่องมือมอนิเตอร์และดู Log แบบรวมศูนย์  
+- ระบบ Event ยังต้อง Trigger ด้วยมือ  
+
+---
+
+### Task
+
+- พัฒนา Script สำหรับ EventHandler และ Notification  
+- เปิดใช้งาน CloudWatch สำหรับเก็บ Log และ Metrics  
+- ตั้งค่า Alarm และ SNS สำหรับแจ้งเตือนอัตโนมัติ  
+- วางแผน Feature ที่เหลือสำหรับ Checkpoint ถัดไป  
+- **KPI:**  
+  - Event Trigger latency < 1.5s  
+  - Notification success rate ≥ 98%  
+  - CloudWatch Monitoring uptime 100%  
+  - ความก้าวหน้าโครงการเพิ่มขึ้นอย่างน้อย 15%  
+
+---
+
+### Action
+
+1. **EventHandler**
+   - เขียน Script สำหรับ Trigger Event และจัดการ flow อัตโนมัติ  
+   - ทดสอบการเชื่อมโยงกับ Lambda และ API Gateway  
+   - เพิ่มระบบ logging สำหรับแต่ละ Event  
+
+2. **Notification**
+   - ใช้ AWS SNS สำหรับส่งข้อความแจ้งเตือน  
+   - เพิ่ม retry mechanism กรณีส่งไม่สำเร็จ  
+   - ทดสอบระบบ end-to-end ระหว่าง Event → SNS → User  
+
+3. **CloudWatch Monitoring**
+   - เปิดใช้ Log Group และ Metric Filter สำหรับ Lambda  
+   - ตั้ง Alarm แจ้งเตือนผ่าน SNS  
+   - จัดทำ Dashboard สำหรับติดตามการทำงานของระบบ  
+
+4. **Feature Planning**
+   - สรุป Feature ที่เหลือและจัดลำดับ Priority  
+   - แบ่งกลุ่มงานใน Checkpoint 3 (Integration, Testing, Optimization)  
+   - กำหนดผู้รับผิดชอบในแต่ละกลุ่มงาน  
+
+---
+
+### Result
+
+- EventHandler และ Notification ทำงานครบวงจร  
+- CloudWatch Monitoring พร้อมใช้งานและแจ้งเตือนอัตโนมัติ  
+- ระบบสามารถตรวจจับ Error และแจ้งเตือนได้แบบเรียลไทม์  
+- ได้แผนการพัฒนา Checkpoint 3 ที่ชัดเจน  
+- ความก้าวหน้าโครงการ: **75% → 90% (+15%)**  
+- ระบบมีความพร้อมตามแนวทาง AWS Well-Architected Pillars:  
+  - **Security:** ใช้ IAM แยกสิทธิ์เฉพาะ Service  
+  - **Reliability:** CloudWatch ตรวจจับเหตุขัดข้องได้ทันที  
+  - **Performance Efficiency:** Latency ต่ำกว่า 1.5 วินาทีต่อ Event  
+
+---
+
+# คุณลักษณะตาม Well-Architected Pillars
+
+## EventHandler System
+- **Operational Excellence:** แยก Logic ของ Event ชัดเจน ดูแลแก้ไขง่าย  
+- **Reliability:** Event-driven ทำงานอัตโนมัติ ลด human error  
+- **Performance Efficiency:** Trigger ภายใน <1.5 วินาที  
+
+---
+
+## Notification System
+- **Security:** ใช้ IAM จำกัดสิทธิ์เฉพาะ SNS Topic ที่จำเป็น  
+- **Operational Excellence:** มีระบบ Logging และ Retry ช่วยลดการส่งล้มเหลว  
+- **Reliability:** แจ้งเตือนอัตโนมัติผ่าน SNS, รองรับกรณีระบบบางส่วนล้มเหลว  
+
+---
+
+## CloudWatch Monitoring
+- **Operational Excellence:** ใช้ Dashboard และ Alarm ตรวจสอบระบบได้แบบเรียลไทม์  
+- **Reliability:** มีการเก็บ Log ครบทุก Lambda Function  
+- **Performance Efficiency:** ตรวจจับความผิดพลาดได้รวดเร็ว ลดเวลาแก้ไขปัญหา  
+
+---
+
+## IAM (Security Configuration)
+- **Security:** แยก Role ของ Lambda, SNS, CloudWatch อย่างเหมาะสม  
+- **Operational Excellence:** ลดความซับซ้อนในการกำหนดสิทธิ์  
+- **Cost Optimization:** จำกัด Scope ของ Policy เฉพาะที่จำเป็น  
+
+---
+
+## AWS SNS (Notification Channel)
+- **Performance Efficiency:** ส่งข้อความทันทีเมื่อเกิด Event สำคัญ  
+- **Reliability:** รองรับการส่งซ้ำอัตโนมัติเมื่อส่งไม่สำเร็จ  
+- **Cost Optimization:** คิดค่าใช้จ่ายตามจำนวนข้อความเท่านั้น  
+
+---
