@@ -36,7 +36,7 @@
 ### Progress Report
 
 **🔎 GitHub Repo Status**  
-- Issues ทั้งหมด: 17 → เสร็จแล้ว 9  
+- Issues ทั้งหมด: 17 → เสร็จแล้ว 11  
   - Bug: 1 (แก้ไขแล้ว)  
   - Enhancement: 8 (ปิดแล้ว 5, กำลังทำ 3)  
 
