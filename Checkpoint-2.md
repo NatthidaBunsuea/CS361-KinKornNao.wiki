@@ -2,6 +2,11 @@
 
 **ช่วงเวลาดำเนินการ:** 29 กันยายน 2568 - 20 ตุลาคม 2568  
 
+![taskboard-1](https://github.com/NatthidaBunsuea/CS361-KinKornNao/blob/main/images/taskboard-1.png)
+
+
+![taskboard-2](https://github.com/NatthidaBunsuea/CS361-KinKornNao/blob/main/images/taskboard-2.png)
+
 ---
 
 ### สิ่งที่ทำสำเร็จในรอบนี้
