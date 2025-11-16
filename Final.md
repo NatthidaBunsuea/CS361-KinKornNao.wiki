@@ -1,6 +1,6 @@
 # Final Deliverable (STAR Format)
 
-**ช่วงเวลาดำเนินการ:** 29 กันยายน 2568 - 20 ตุลาคม 2568  
+**ช่วงเวลาดำเนินการ:** 21 ตุลาคม 2568 - 15 พฤศจิกายน 2568  
 
 ![2025-11-16](https://github.com/NatthidaBunsuea/CS361-KinKornNao/blob/main/images/2025-11-16.png)
 
