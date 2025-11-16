@@ -88,15 +88,19 @@ graph LR
     Lambda[Lambdas]
     EventBridge[EventBridge Scheduler]
     SNS[SNS / SES Email]
-    DB1[IngredientUserTable]
-    DB2[RecommendedMenuTable]
-    DB3[UsageStatsTable]
+    DB1[Group-sharing]
+    DB2[ExpiryCheckFunction]
+    DB3[MenuSuggestion]
+    DB4[InventoryHandler]
+    DB5[Analytic]
 
     UI --> APIGW
     APIGW --> Lambda
     Lambda --> DB1
     Lambda --> DB2
     Lambda --> DB3
+    Lambda --> DB4
+    Lambda --> DB5
     EventBridge --> Lambda
     Lambda --> SNS
 ```
