@@ -1,4 +1,4 @@
-# Final Deliverable (STAR Format)
+# Final 
 
 **ช่วงเวลาดำเนินการ:** 21 ตุลาคม 2568 - 15 พฤศจิกายน 2568  
 
@@ -6,22 +6,22 @@
 
 ---
 
-# ⭐ S — Situation  
+# Situation  
 
-โครงการ **KinKornNao** ถูกพัฒนาขึ้นเพื่อช่วยผู้ใช้บริหารจัดการวัตถุดิบในตู้เย็นผ่านระบบอัจฉริยะที่:
+โปรเจค **KinKornNao** ถูกพัฒนาขึ้นเพื่อช่วยผู้ใช้บริหารจัดการวัตถุดิบในตู้เย็นผ่านระบบอัจฉริยะที่:
 
 - แจ้งเตือนวัตถุดิบที่ใกล้หมดอายุ / หมดอายุ  
-- แนะนำเมนูอัตโนมัติจากวัตถุดิบที่มี  
-- จัดเก็บสถิติการใช้งาน  
+- แนะนำเมนูด้วย Machine Learning (AI) จากวัตถุดิบที่มีในระบบ  
+- จัดเก็บสถิติการใช้งานในระยะเวลา 1 สัปดาห์  
 - เชื่อมต่อ API–Database แบบ Real-time  
 - ทำงานได้เสถียรด้วย Serverless Architecture  
 
-หลัง Checkpoint 2 ระบบยังขาด Automation แบบสมบูรณ์และ Monitoring  
+หลัง Checkpoint 2 ระบบยังขาดบางฟังค์ชันที่สามารถทำงานแบบสมบูรณ์และ Monitoring  
 รอบ Final คือการทำให้ระบบ **พร้อมใช้งานจริง (Production Ready)**
 
 ---
 
-# ⭐ T — Task  
+# Task  
 
 1. สรุปสถาปัตยกรรมของระบบ พร้อม Diagram  
 2. พัฒนาระบบ Notification + Recommended Menu ให้สมบูรณ์  
@@ -31,11 +31,11 @@
 
 ---
 
-# ⭐ A — Action  
+# Action  
 
 ---
 
-# 📌 1) System Architecture Summary
+# 1) System Architecture Summary
 
 
 ## System Architecture Diagram (Mermaid)
@@ -103,7 +103,7 @@ graph LR
 
 ---
 
-# 📌 Workflow Summary
+# Workflow Summary
 
 1. ผู้ใช้เพิ่มหรือแก้ไขวัตถุดิบผ่าน S3 Frontend  
 2. API Gateway → Lambda → DynamoDB  
@@ -114,32 +114,32 @@ graph LR
 
 ---
 
-# 📌 2) Well-Architected Framework Analysis
+# 2) Well-Architected Framework Analysis
 
-## 🔐 Security
+## Security
 - ใช้ IAM แบบ Least Privilege  
 - Cognito Authentication สำหรับผู้ใช้  
 - จำกัดสิทธิ์ Lambda เฉพาะตาราง DynamoDB ที่ต้องใช้งาน  
 **หลักฐาน:** IAM Policies แยกเฉพาะ Service Function  
 
-## ⚙ Reliability
+## Reliability
 - Event-driven ผ่าน Lambda + EventBridge  
 - DynamoDB Multi-AZ  
 - CloudWatch Alarm แจ้งเตือนเมื่อเกิด Error  
 **หลักฐาน:** ErrorRate = 0% ตลอดการทดสอบ Final  
 
-## ⚡ Performance Efficiency
+## Performance Efficiency
 - Lambda Runtime เฉลี่ย 150–200ms  
 - DynamoDB อ่าน/เขียน < 100ms  
 - Frontend บน S3 โหลดเร็ว  
 **หลักฐาน:** CloudWatch Metrics Duration  
 
-## 💰 Cost Optimization
+## Cost Optimization
 - ไม่มีเซิร์ฟเวอร์ EC2  
 - DynamoDB On-Demand ค่าใช้จ่ายต่ำ  
 **หลักฐาน:** ค่าใช้จ่ายรวม < $1 ต่อเดือน  
 
-## 🛠 Operational Excellence
+## Operational Excellence
 - Logging ครบทุกจุดใน CloudWatch  
 - Dashboard Monitoring ชัดเจน  
 - Error Handling + Retry ครบ  
@@ -147,9 +147,9 @@ graph LR
 
 ---
 
-# 📌 3) ผลการทดสอบและการนำไปใช้งานจริง (Testing & Feedback)
+#3) ผลการทดสอบและการนำไปใช้งานจริง (Testing & Feedback)
 
-## 🧪 Functional Testing (32 Cases)
+## Functional Testing (32 Cases)
 ผลการทดสอบฟังก์ชันทุกชุด:
 
 - Add/Edit/Delete วัตถุดิบ → ผ่าน 100%  
@@ -160,7 +160,7 @@ graph LR
 
 ---
 
-## ⚡ Performance Testing
+## Performance Testing
 - Lambda ทุกฟังก์ชันทำงานภายใน 200ms  
 - DynamoDB Query < 100ms  
 - ไม่มี Error ระหว่าง Stress Test 50 consecutive calls  
@@ -168,7 +168,7 @@ graph LR
 
 ---
 
-## 👩‍💻 User Experience Testing (ผู้ใช้จริง 4 คน)
+## User Experience Testing (ผู้ใช้จริง 4 คน)
 
 ### สิ่งที่ผู้ใช้ชอบ
 - *“ใช้งานง่ายมาก เรียนรู้เร็ว ไม่งง”*  
@@ -181,29 +181,28 @@ graph LR
 
 ---
 
-# ⭐ R — Result  
+# Result  
 
-- ระบบทำงานครบทุกฟีเจอร์ (100%)  
+- ระบบทำงานครบทุกฟีเจอร์ เสร็จสมบูรณ์ทั้ง frontend และ backend (100%)  
 - Event-driven Automation สมบูรณ์  
 - ไม่มี Error หลังทดสอบใช้งานจริง  
 - ผ่านการประเมินตาม Well-Architected Framework  
-- ผู้ใช้ให้คะแนนความพึงพอใจสูง  
 - Repo ปิด Issues ครบทุกข้อ  
 
 **System Status:** ✔ พร้อมใช้งานจริง (Production Ready)
 
 ---
 
-# 📘 Lessons Learned  
+# Lessons Learned  
 
-### 🧑‍💻 Technical
+### Technical
 - เรียนรู้ Serverless Architecture แบบครบวงจร  
 - เข้าใจการออกแบบ DynamoDB Index & Key Schema  
 - การใช้ EventBridge ทำ Scheduler  
 - CloudWatch ช่วย Debug และติดตาม Error ได้ดีมาก  
 - ความสำคัญของ IAM ที่ต้องปลอดภัยและเฉพาะเจาะจง  
 
-### 🤝 Teamwork
+### Teamwork
 - วางแผนงานเป็น Sprint ทำให้ทำงานเร็วและต่อเนื่อง  
 - GitHub Project Board ทำให้ติดตามงานง่าย  
 - การสื่อสารที่ดีช่วยลดเวลา Debug  
@@ -211,7 +210,7 @@ graph LR
 
 ---
 
-# 🚀 Impact & Next Steps  
+# Impact & Next Steps  
 
 ### Impact
 - ลดของเสียจากวัตถุดิบหมดอายุ  
@@ -229,7 +228,7 @@ graph LR
 
 ---
 
-# ✔ Conclusion
+# Conclusion
 
 ระบบ **KinKornNao** เป็นระบบบริหารวัตถุดิบที่ผสาน Serverless, Automation และ UX ที่ใช้งานง่าย ทำให้ผู้ใช้ได้รับประสบการณ์ที่ดีเยี่ยม ทั้งด้านความสะดวก ความเร็ว ความแม่นยำ และความปลอดภัย
 
