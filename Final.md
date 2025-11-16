@@ -87,7 +87,7 @@ graph LR
     APIGW[API Gateway]
     Lambda[Lambdas]
     EventBridge[EventBridge Scheduler]
-    SNS[SNS / SES Email]
+    SNS[SNS Email]
     DB1[Group-sharing]
     DB2[ExpiryCheckFunction]
     DB3[MenuSuggestion]
